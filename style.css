@@ -1,0 +1,129 @@
+@font-face { font-family: Commissioner; src: url(fonts/commissioner-regular.woff2) format('woff2'); font-weight: 400; font-display: swap }
+@font-face { font-family: Commissioner; src: url(fonts/commissioner-semibold.woff2) format('woff2'); font-weight: 600; font-display: swap }
+@font-face { font-family: 'Commissioner Headline'; src: url(fonts/commissioner-headline.woff2) format('woff2'); font-weight: 600; font-display: swap }
+
+:root {
+  color-scheme: light dark;
+  --ground: #dfe5dd; --sheet: #f1f4ee; --ink: #25322c; --secondary: #54635b; --accent: #3e5e55; --leaf: #668275;
+  --hairline: #b7c3b8; --soil: #b9ac9b; --speck: #a59784; --root: #efe9de; --bean: #704b66; --on-soil: #25322c; --bezel: #25322c;
+  --paper: url(img/paper.webp);
+  --logo: 560px;
+  --stem-x: calc(var(--logo) * .7591);
+  --stem-w: calc(var(--logo) * .0714);
+  --tile: calc(var(--stem-w) * 12);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #18211d; --sheet: #222d28; --ink: #dfe6dd; --secondary: #a0aea5; --accent: #a5c4b6; --leaf: #7d9c8e;
+    --hairline: #38473f; --soil: #3b332c; --speck: #51473d; --root: #a2968a; --bean: #a57a9a; --on-soil: #dfe6dd; --bezel: #0b100e;
+    --paper: url(img/paper-dark.webp);
+  }
+}
+
+* { box-sizing: border-box; margin: 0 }
+html { -webkit-text-size-adjust: 100%; overflow-x: clip }
+body { background: var(--ground) var(--paper) 0 0 / 384px; color: var(--ink); font: 400 19px/1.55 Commissioner, system-ui, sans-serif; overflow-x: clip }
+img, svg { display: block }
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px }
+a:hover { text-decoration-thickness: 2px }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 4px }
+h1, h2 { font-family: 'Commissioner Headline', Commissioner, sans-serif; font-weight: 600; text-wrap: balance; letter-spacing: -.01em }
+h1 { font-size: 46px; line-height: 1.12 }
+h2 { font-size: 34px; line-height: 1.18 }
+p { text-wrap: pretty }
+p + p { margin-top: .8em }
+
+.wrap { width: min(100% - 48px, 1120px); margin-inline: auto; position: relative }
+.language { position: absolute; right: 0; top: 28px; z-index: 2; font-size: 17px }
+.language a { display: inline-block; padding: 10px 0 }
+
+.logo { width: var(--logo); aspect-ratio: 584 / 292; margin-top: 56px; overflow: visible }
+.logo svg { width: 100%; overflow: visible; --word: var(--ink); --stem: var(--accent) }
+
+.stem { position: absolute; z-index: 1; pointer-events: none; left: calc(var(--stem-x) - var(--stem-w) / 2); width: var(--stem-w); top: calc(var(--logo) / 2); bottom: calc(-150px - 16px) }
+.stem::before, .stem::after { content: ''; position: absolute; left: 0; width: 100%; background: var(--accent) }
+.stem::before { top: -1px; height: calc(var(--stem-w) * 10.5 + 1px); -webkit-mask: url(img/stem-top.svg) 0 0 / 100% 100% no-repeat; mask: url(img/stem-top.svg) 0 0 / 100% 100% no-repeat }
+.stem::after { top: calc(var(--stem-w) * 10.5 - 1px); bottom: 0; -webkit-mask: url(img/stem.svg) 0 0 / 100% var(--tile) no-repeat round; mask: url(img/stem.svg) 0 0 / 100% var(--tile) no-repeat round }
+
+.hero { min-height: 890px }
+.hero .text { width: calc(var(--stem-x) - 56px); margin-top: 44px }
+.hero .text p { margin-top: 22px }
+.status { color: var(--secondary); font-size: 17px }
+
+.phone { --w: 372px; width: var(--w); border: 9px solid var(--bezel); border-radius: 58px; overflow: hidden; background: var(--bezel) }
+.phone img { width: 100%; height: auto; border-radius: 49px }
+.hero .phone { position: absolute; right: 24px; top: 92px }
+
+.month { display: grid; grid-template-columns: calc(var(--stem-x) - 56px) 1fr; column-gap: 112px; align-items: start; padding-top: 104px; position: relative }
+.when { display: flex; align-items: center; gap: 14px; margin: 0 -38px 26px 0; font-weight: 600; font-size: 21px }
+.when::after { content: ''; flex: 1; height: 1px; background: var(--hairline) }
+.text p + p { margin-top: .8em }
+.month h2 + p { margin-top: 16px }
+.leaves { position: absolute; z-index: 2; left: calc(var(--stem-x) - 40px); top: 74px; width: 80px; height: 80px; overflow: visible; fill: var(--leaf) }
+
+.planted { display: flex; justify-content: center; border-bottom: 1px solid var(--hairline); overflow: hidden }
+.planted .phone { --w: 348px; border-bottom: 0; border-radius: 54px 54px 0 0; aspect-ratio: var(--cut) }
+.planted .phone img { border-radius: 45px 45px 0 0 }
+.plan { width: 100%; height: auto; border-radius: 10px }
+.month figcaption { font-size: 16px; color: var(--secondary); margin-top: 12px }
+
+.ground { position: relative; margin-top: 150px; background: var(--soil); color: var(--on-soil); padding-bottom: 72px }
+.ground > .edge { position: absolute; left: 0; bottom: calc(100% - 1px); width: 100%; height: 34px; fill: var(--soil) }
+.ground .wrap { display: grid; grid-template-columns: calc(var(--stem-x) - 56px) 1fr; column-gap: 190px; padding-top: 84px; min-height: 400px }
+.ground h2 + p { margin-top: 16px }
+
+.bean { position: absolute; z-index: 2; left: calc(var(--stem-x) - 100px); top: 14px; width: 200px; overflow: visible }
+.about { padding-top: 8px }
+.about ul { list-style: none; padding: 0; margin-top: 28px; display: flex; flex-wrap: wrap; gap: 6px 28px }
+.about li a { display: inline-block; padding: 9px 0 }
+
+@media (max-width: 1080px) {
+  :root { --logo: 460px }
+  h1 { font-size: 38px }
+  h2 { font-size: 29px }
+  body { font-size: 18px }
+  .month { column-gap: 88px }
+  .ground .wrap { column-gap: 140px }
+  .hero .phone { --w: 320px; right: 0 }
+}
+
+@media (max-width: 860px) {
+  .wrap { width: calc(100% - 48px) }
+  :root { --logo: calc((100vw - 48px) * .78); --bend: calc((100vw - 48px) * .27); --tile: 336px }
+  h1 { font-size: clamp(34px, 9.4vw, 46px) }
+  h2 { font-size: clamp(28px, 7.4vw, 36px) }
+  .logo { margin-top: 76px }
+  .language { top: 14px }
+  .stem { left: auto; right: -4px; top: calc(var(--logo) / 2 + var(--bend)); width: 28px }
+  .stem::before { left: auto; right: calc(14px - ((100vw - 48px) * .408 - 10px) / 10); top: calc(var(--bend) * -1 - 2px); height: calc(var(--bend) + 3px); width: calc(((100vw - 48px) * .408 - 10px) * 1.2); -webkit-mask-image: url(img/stem-bend.svg); mask-image: url(img/stem-bend.svg) }
+  .stem::after { top: 0 }
+  .hero { min-height: 0; padding-right: 44px }
+  .hero .text { width: auto; margin-top: calc(var(--bend) + 20px) }
+  .hero .phone { position: static; --w: min(100%, 372px); margin: 48px auto 0 }
+  .month { display: block; padding: 84px 44px 0 0 }
+  .when { margin-right: -34px }
+  .leaves { left: auto; right: -18px; top: 69px; width: 56px; height: 56px }
+  .month figure { margin-top: 36px }
+  .plan { max-width: 560px; margin-inline: auto }
+  .planted .phone { --w: min(100%, 348px) }
+  .ground .wrap { display: block; padding: 150px 0 0 }
+  .bean { left: auto; right: -60px; top: 14px; width: 140px }
+  .about { margin-top: 48px }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stem { animation: grow 1.8s cubic-bezier(.3, .1, .2, 1) both }
+  @keyframes grow { from { clip-path: inset(0 -100vw 100% -100vw) } to { clip-path: inset(0 -100vw 0 -100vw) } }
+}
+
+.document { max-width: 660px; padding-bottom: 96px }
+.document .language { top: 40px }
+.home { display: block; width: 168px; margin-top: 40px }
+.home svg { width: 100%; overflow: visible; --word: var(--ink); --stem: var(--accent) }
+.document h1 { font-size: clamp(32px, 7vw, 42px); margin-top: 56px }
+.document h1 + p { margin-top: 18px }
+.document h2 { font-size: 24px; margin: 44px 0 10px }
+.document ul { padding-left: 1.1em }
+.document li + li { margin-top: .5em }
+.document .date { margin-top: 48px; color: var(--secondary); font-size: 17px }
+.document ul + p { margin-top: 16px }
